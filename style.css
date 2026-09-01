@@ -1,0 +1,162 @@
+
+:root {
+  --paper:  #FCFCFA;   /* off-white, cool side of neutral */
+  --ink:    #16181D;   /* near-black with a blue cast, not pure #000 */
+  --muted:  #6B7280;   /* metadata, dates, secondary text */
+  --rule:   #E3E3DE;   /* dividers */
+  --accent: #2F5D62;   /* deep slate teal, used only on links */
+
+  --serif: "Source Serif 4", Georgia, serif;
+  --mono:  "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --measure: 34rem;    /* line length cap, roughly 68 characters */
+}
+
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 5rem 1.5rem 6rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* One column, centered, capped so lines stay readable. */
+.site-header,
+main,
+.site-footer {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+p { margin: 0 0 1.35rem; }
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-thickness 120ms ease;
+}
+
+a:hover { text-decoration-thickness: 2px; }
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+
+.site-header { margin-bottom: 3rem; }
+
+h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.5rem;
+}
+
+
+.site-nav {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-right: 1.25rem;
+  display: inline-block;
+  padding: 0.15rem 0;
+}
+
+.site-nav a:hover { color: var(--ink); }
+
+/* Mark the page you are on. See note below. */
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+
+h2 {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0 0 2rem;
+}
+
+h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 0.35rem;
+}
+
+/* Dates, affiliations, venues. */
+.meta {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 0.9rem;
+}
+
+.work-item { margin-bottom: 3.5rem; }
+.work-item:last-child { margin-bottom: 0; }
+
+.work-links,
+.links {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.work-links a,
+.links a { margin-right: 1rem; }
+
+
+.site-footer {
+  margin-top: 5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.site-footer p { margin: 0; }
+
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.5rem 0.75rem;
+  z-index: 10;
+}
+
+@media (max-width: 40rem) {
+  body { padding: 2.5rem 1.25rem 4rem; }
+  .site-nav a { margin-right: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
